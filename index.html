@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chúc Mừng 20/10</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Hiệu ứng particles bay */
+    .particle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      animation: particleFloat 8s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Container chính */
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(25px);
+      border-radius: 35px;
+      padding: 50px 70px;
+      max-width: 550px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      animation: containerGlow 3s infinite alternate;
+      position: relative;
+      z-index: 10;
+    }
+
+    @keyframes containerGlow {
+      0% {
+        box-shadow: 0 20px 60px rgba(255, 51, 153, 0.3);
+      }
+      100% {
+        box-shadow: 0 20px 80px rgba(255, 51, 153, 0.6);
+      }
+    }
+
+    /* Trái tim bay xung quanh */
+    .heart {
+      font-size: 60px;
+      animation: heartbeat 1.5s infinite, heartFloat 4s infinite ease-in-out;
+      margin-bottom: 20px;
+      display: inline-block;
+      filter: drop-shadow(0 0 20px rgba(255, 51, 102, 0.8));
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25%, 75% { transform: scale(1.3); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes heartFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    /* Title với hiệu ứng gradient */
+    h1 {
+      background: linear-gradient(45deg, #fff, #ffd700, #ffb6d9, #fff);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 2.8rem;
+      margin: 0;
+      font-weight: bold;
+      animation: gradientShift 3s infinite, textBounce 2s infinite;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+      letter-spacing: 1px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes textBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    p {
+      color: #fff;
+      font-size: 1.15rem;
+      margin: 20px 0 35px 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 1s ease-out;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Gift box với hiệu ứng 3D */
+    .gift-wrapper {
+      perspective: 1000px;
+      margin: 30px 0;
+    }
+
+    .gift {
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(145deg, #ff99cc, #ff3399);
+      border-radius: 20px;
+      position: relative;
+      cursor: pointer;
+      animation: float 3s infinite ease-in-out;
+      display: inline-block;
+      transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      box-shadow: 0 15px 35px rgba(255, 51, 153, 0.4);
+      transform-style: preserve-3d;
+    }
+
+    .gift:hover {
+      transform: translateY(-20px) rotateY(15deg) rotateX(15deg);
+      box-shadow: 0 25px 50px rgba(255, 51, 153, 0.6);
+    }
+
+    .gift:before,
+    .gift:after {
+      content: '';
+      position: absolute;
+      background: linear-gradient(145deg, #ffd700, #ff3399);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+    }
+
+    .gift:before {
+      width: 25px;
+      height: 150px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 5px;
+    }
+
+    .gift:after {
+      height: 25px;
+      width: 150px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 5px;
+    }
+
+    .ribbon {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 25px solid transparent;
+      border-right: 25px solid transparent;
+      border-bottom: 40px solid #ffd700;
+      animation: ribbonBounce 2s infinite ease-in-out;
+      filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+    }
+
+    .ribbon:before,
+    .ribbon:after {
+      content: '';
+      position: absolute;
+      top: 40px;
+      width: 15px;
+      height: 35px;
+      background: #ff3399;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .ribbon:before {
+      left: -30px;
+      transform: rotate(-10deg);
+    }
+
+    .ribbon:after {
+      right: -30px;
+      transform: rotate(10deg);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-20px) rotate(2deg); }
+      50% { transform: translateY(-10px) rotate(-2deg); }
+      75% { transform: translateY(-25px) rotate(1deg); }
+    }
+
+    @keyframes ribbonBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    /* Hiệu ứng sparkle */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkleAnim 1.5s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sparkleAnim {
+      0%, 100% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Hiệu ứng khi click */
+    .gift.clicked {
+      animation: giftExplode 0.8s ease-out;
+    }
+
+    @keyframes giftExplode {
+      0% {
+        transform: scale(1) rotate(0deg);
+      }
+      50% {
+        transform: scale(1.5) rotate(180deg);
+      }
+      100% {
+        transform: scale(1) rotate(360deg);
+      }
+    }
+
+    /* Image popup - Hiển thị ảnh đầu tiên */
+    .image-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: rgba(255, 255, 255, 0.98);
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      text-align: center;
+      border: 4px solid #ff3399;
+      max-width: 90%;
+      max-height: 90vh;
+      overflow: hidden;
+    }
+
+    .image-popup.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .image-popup img {
+      max-width: 100%;
+      max-height: 60vh;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      object-fit: contain;
+    }
+
+    .image-popup .image-placeholder {
+      width: 400px;
+      height: 400px;
+      max-width: 100%;
+      background: linear-gradient(135deg, #ff99cc, #ff69b4, #ff3399);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      animation: placeholderPulse 2s infinite;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes placeholderPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    .image-popup h3 {
+      color: #ff3399;
+      font-size: 1.8rem;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      animation: titleShine 2s infinite;
+    }
+
+    @keyframes titleShine {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    .image-popup .countdown {
+      color: #666;
+      font-size: 1rem;
+      margin: 10px 0;
+      font-weight: 500;
+    }
+
+    /* Message popup - Hiển thị lời chúc sau đó */
+    .message-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: linear-gradient(135deg, #fff, #ffe6f0);
+      padding: 50px;
+      border-radius: 25px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      z-index: 1001;
+      transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      text-align: center;
+      border: 3px solid #ff3399;
+      max-width: 90%;
+    }
+
+    .message-popup.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .message-popup h2 {
+      color: #ff3399;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      animation: popupBounce 0.8s infinite;
+    }
+
+    @keyframes popupBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .message-popup p {
+      color: #666;
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      margin-top: 30px;
+      padding: 15px 40px;
+      background: linear-gradient(135deg, #ff3399, #ff99cc);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 25px rgba(255, 51, 153, 0.4);
+    }
+
+    .close-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(255, 51, 153, 0.6);
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ff3399;
+      animation: confettiFall 3s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* File upload button cho ảnh */
+    .upload-section {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 2000;
+    }
+
+    .upload-btn {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #ff3399;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+
+    .upload-btn:hover {
+      background: #ff1a75;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+    }
+
+    /* Music button */
+    .music-section {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+    }
+
+    .music-btn {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #ff69b4;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+
+    .music-btn:hover {
+      background: #ff1a75;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="heart">💐</div>
+    <h1>Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10 🎉</h1>
+    <p>Chúc các chị, các cô, các bạn luôn rạng rỡ, tự tin,<br>
+    mạnh mẽ và tỏa sáng như chính mình! 🌸<br>
+    <span style="font-size: 0.95rem; opacity: 0.9;">Hạnh phúc và thành công luôn ở bên bạn 💖</span></p>
+
+    <div class="gift-wrapper">
+      <div class="gift" onclick="openGift()">
+        <div class="ribbon"></div>
+      </div>
+    </div>
+    
+    <div style="margin-top: 25px; font-size: 0.9rem; color: rgba(255,255,255,0.8); font-style: italic;">
+      ✨ Nhấn vào hộp quà để nhận lời chúc đặc biệt ✨
+    </div>
+  </div>
+
+  <!-- Image popup - Hiển thị ảnh trước -->
+  <div class="image-popup" id="imagePopup">
+    <div class="image-container" id="imageContainer">
+      <!-- Ảnh mặc định - thay đổi src này thành đường dẫn ảnh của bạn -->
+      <img src="img/anh1.jpg" alt="Special gift" id="giftImage">
+    </div>
+    <h3>💝 Một món quà dành riêng cho bạn 💝</h3>
+    <div class="countdown" id="countdown">Đang chuẩn bị lời chúc...</div>
+  </div>
+
+  <!-- Message popup - Hiển thị sau 5 giây -->
+  <div class="message-popup" id="messagePopup">
+    <h2>🎁 Lời Chúc Đặc Biệt 🎁</h2>
+    <p>Chúc bạn luôn tràn đầy niềm vui,<br>
+    hạnh phúc và thành công trong cuộc sống!<br>
+    💝 Bạn thật tuyệt vời! 💝</p>
+    <button class="close-btn" onclick="closePopup()">Cảm ơn nha! 💕</button>
+  </div>
+
+  <!-- Upload ảnh -->
+  <div class="upload-section">
+    <input id="imagePicker" type="file" accept="image/*" style="display:none" />
+    <button class="upload-btn" onclick="document.getElementById('imagePicker').click()">
+      🔄 Đổi ảnh khác
+    </button>
+  </div>
+
+  <!-- Audio element and local file picker -->
+  <audio id="bgMusic" loop>
+    <source src="" type="audio/mpeg">
+    <source src="img/amthanh.mp3" type="audio/ogg">
+  </audio>
+
+  <div class="music-section">
+    <input id="filePicker" type="file" accept="audio/*" style="display:none" />
+    <button class="music-btn" onclick="document.getElementById('filePicker').click()">
+      🎵 Chọn nhạc từ máy
+    </button>
+  </div>
+
+  <script>
+    let uploadedImageUrl = null;
+    let countdownTimer = null;
+
+    // Upload ảnh - thay thế ảnh mặc định
+    const imagePicker = document.getElementById('imagePicker');
+    imagePicker.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        alert('Vui lòng chọn file ảnh (jpg, png, gif, ...).');
+        return;
+      }
+
+      // Revoke previous URL
+      if (uploadedImageUrl) URL.revokeObjectURL(uploadedImageUrl);
+
+      uploadedImageUrl = URL.createObjectURL(file);
+      
+      // Update ảnh
+      const giftImage = document.getElementById('giftImage');
+      giftImage.src = uploadedImageUrl;
+      
+      alert('Ảnh đã được thay đổi! 🎁');
+    });
+
+    // Phát nhạc nền
+    const audio = document.getElementById('bgMusic');
+    const filePicker = document.getElementById('filePicker');
+
+    audio.volume = 0.5;
+
+    window.addEventListener('load', function() {
+      audio.play().catch(function(error) {
+        console.log('Autoplay bị chặn, chờ tương tác để phát nhạc');
+        document.body.addEventListener('click', function() {
+          audio.play().catch(() => {});
+        }, { once: true });
+      });
+    });
+
+    let currentObjectUrl = null;
+    filePicker.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('audio/')) {
+        alert('Vui lòng chọn tệp âm thanh (mp3, ogg, wav, ...).');
+        return;
+      }
+
+      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+
+      currentObjectUrl = URL.createObjectURL(file);
+      audio.src = currentObjectUrl;
+      audio.play().catch(function() {
+        alert('Trình duyệt chặn autoplay. Bấm vào trang để bắt đầu phát nhạc.');
+      });
+    });
+
+    // Tạo particles bay
+    function createParticles() {
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 8 + 's';
+        particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        document.body.appendChild(particle);
+      }
+    }
+
+    // Tạo sparkles quanh gift
+    function createSparkles() {
+      const gift = document.querySelector('.gift');
+      if (!gift) return;
+      const rect = gift.getBoundingClientRect();
+      
+      for (let i = 0; i < 15; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = (rect.left + Math.random() * rect.width) + 'px';
+        sparkle.style.top = (rect.top + Math.random() * rect.height) + 'px';
+        sparkle.style.animationDelay = Math.random() + 's';
+        document.body.appendChild(sparkle);
+        
+        setTimeout(() => sparkle.remove(), 1500);
+      }
+    }
+
+    // Tạo confetti khi mở quà
+    function createConfetti() {
+      const colors = ['#ff3399', '#ff99cc', '#ffd700', '#fff', '#ff69b4'];
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.top = '-10px';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 0.5 + 's';
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        document.body.appendChild(confetti);
+        
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+
+    function openGift() {
+      const gift = document.querySelector('.gift');
+      gift.classList.add('clicked');
+      
+      createSparkles();
+      createConfetti();
+      
+      // Hiển thị popup ảnh sau 0.8s
+      setTimeout(() => {
+        document.getElementById('imagePopup').classList.add('show');
+        gift.classList.remove('clicked');
+        
+        // Bắt đầu đếm ngược 5 giây
+        startCountdown();
+      }, 800);
+    }
+
+    function startCountdown() {
+      let timeLeft = 9;
+      const countdownEl = document.getElementById('countdown');
+      
+      countdownEl.textContent = `Lời chúc sẽ xuất hiện sau ${timeLeft} giây...`;
+      
+      countdownTimer = setInterval(() => {
+        timeLeft--;
+        if (timeLeft > 0) {
+          countdownEl.textContent = `Lời chúc sẽ xuất hiện sau ${timeLeft} giây...`;
+        } else {
+          clearInterval(countdownTimer);
+          // Ẩn popup ảnh và hiển thị popup lời chúc
+          document.getElementById('imagePopup').classList.remove('show');
+          setTimeout(() => {
+            document.getElementById('messagePopup').classList.add('show');
+          }, 300);
+        }
+      }, 1000);
+    }
+
+    function closePopup() {
+      document.getElementById('messagePopup').classList.remove('show');
+    }
+
+    // Khởi tạo particles
+    createParticles();
+    
+    // Tạo sparkles định kỳ
+    setInterval(createSparkles, 3000);
+  </script>
+
+</body>
+</html>
